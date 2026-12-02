@@ -110,14 +110,24 @@ const hLine = (x1: number, x2: number, y: number) => `M${x1} ${y}H${x2}M${x1} ${
   </div>
 
   <div class="container">
-    <section class="panel gl-home">
-      <div>
-        <span class="kicker">{s.glassPage.homeKicker}</span>
-        <h2>{s.glassPage.homeH}</h2>
-        <p>{s.glassPage.homeP}</p>
-      </div>
-      <a href={link(lang, '/glass')} class="btn btn-solid">{s.glassPage.linkShort} →</a>
-    </section>
+    <div class="gl-home-row">
+      <section class="panel gl-home">
+        <div>
+          <span class="kicker">{s.glassPage.homeKicker}</span>
+          <h2>{s.glassPage.homeH}</h2>
+          <p>{s.glassPage.homeP}</p>
+        </div>
+        <a href={link(lang, '/glass')} class="btn btn-solid">{s.glassPage.linkShort} →</a>
+      </section>
+      <section class="panel gl-home">
+        <div>
+          <span class="kicker">{s.servicePage.homeKicker}</span>
+          <h2>{s.servicePage.homeH}</h2>
+          <p>{s.servicePage.homeP}</p>
+        </div>
+        <a href={link(lang, '/service')} class="btn btn-solid">{s.servicePage.linkShort} →</a>
+      </section>
+    </div>
   </div>
 
   <section class="section">
