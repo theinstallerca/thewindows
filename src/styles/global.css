@@ -466,8 +466,15 @@ h2.left { text-align: left; }
 .gl-hero h1 { margin: 1.1rem 0 1rem; max-width: 760px; }
 .gl-hero .lead { max-width: 640px; }
 .gl-card { text-decoration: none; }
-.gl-card svg { width: 72px; height: auto; }
-.gl-card h3 { margin: 1.1rem 0 0.5rem; }
+.gl-photo { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--line); background: #0a0b0c; }
+.gl-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.gl-card:hover .gl-photo img { transform: scale(1.04); }
+.gl-card-body { padding: 1.4rem 1.6rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
+.gl-card-body p { font-size: 0.92rem; flex: 1; margin: 0 0 1rem; }
+.gl-card h3 { margin: 0 0 0.5rem; }
+.gl-intro { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 2.5rem; align-items: center; }
+.gl-big { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+@media (max-width: 860px) { .gl-intro { grid-template-columns: 1fr; gap: 1.5rem; } }
 .gl-card:hover { border-color: rgba(255,255,255,.3); }
 .gl-block { padding: 2.25rem 2.5rem; margin-top: 1.1rem; }
 .gl-block h2 { text-align: left; margin: 0.75rem 0 1rem; }
