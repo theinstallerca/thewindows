@@ -5,15 +5,7 @@ import { t, link, type Lang } from '../../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang);
 const g = s.servicePage;
-// line icons for the service cards (24×24, stroke = currentColor)
-const icons: Record<string, string> = {
-  hardware: '<circle cx="6" cy="18" r="2.2"/><path d="M7.6 16.4 15 9"/><path d="M15 9V4.5h4.5"/><path d="M15 9h4.5"/>',
-  weatherstrip: '<rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="6.5" y="6.5" width="11" height="11" rx="1" stroke-dasharray="2 2"/>',
-  frame: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/><path d="m14.5 15.5 2 2M16.5 15.5l-2 2"/>',
-  caulking: '<path d="M3 21h18"/><path d="M5 21V8h6v13"/><path d="M11 13c2.5 0 3.5 1.5 6 1.5s2.5-1.5 4-1.5"/><path d="M8 8V4"/>',
-  trim: '<rect x="7" y="6" width="10" height="12"/><path d="M4 3h16v18H4z"/><path d="M4 21h16"/>',
-  film: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M20 13 14 21"/><path d="M8 7l3-2M8 11l6-4"/>',
-};
+// a picture per service card (AI-generated illustrations, 4:3), public/images/service/<id>.webp and <id>-card.webp
 const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'seal' : id === 'frame' || id === 'trim' ? 'repair' : id);
 ---
 <Base title={g.title} description={s.desc.service} lang={lang} path="/service" crumbs={[[s.nav.service, '/service']]}>
@@ -35,8 +27,8 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
       <div class="cards gl-cards">
         {g.services.map(([id, h, p]) => (
           <a class="card gl-card" href={`#${target(id)}`}>
+            <div class="gl-photo"><img src={`/images/service/${id}-card.webp`} alt={h} width="760" height="570" loading="lazy" decoding="async" /></div>
             <div class="gl-card-body">
-              <svg class="sv-icon" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[id]} />
               <h3>{h}</h3>
               <p>{p}</p>
               <span class="more">{g.details} →</span>
@@ -48,8 +40,13 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
 
     <section class="panel gl-block" id="hardware">
       <span class="kicker">{g.services[0][1]}</span>
-      <h2>{g.hardwareH}</h2>
-      <p class="gl-lead">{g.hardwareP}</p>
+      <div class="gl-intro">
+        <div>
+          <h2>{g.hardwareH}</h2>
+          <p class="gl-lead">{g.hardwareP}</p>
+        </div>
+        <img src="/images/service/hardware.webp" alt={g.hardwareAlt} width="1200" height="900" loading="lazy" decoding="async" class="gl-big" />
+      </div>
       <div class="sv-hw">
         {g.hwTypes.map(([name, parts]) => (
           <div><h3>{name}</h3><ul class="checklist">{parts.map((x) => <li>{x}</li>)}</ul></div>
@@ -90,8 +87,13 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
 
     <section class="panel gl-block" id="film">
       <span class="kicker">{g.services[5][1]}</span>
-      <h2>{g.filmH}</h2>
-      <p class="gl-lead">{g.filmP}</p>
+      <div class="gl-intro">
+        <div>
+          <h2>{g.filmH}</h2>
+          <p class="gl-lead">{g.filmP}</p>
+        </div>
+        <img src="/images/service/film.webp" alt={g.filmAlt} width="1200" height="900" loading="lazy" decoding="async" class="gl-big" />
+      </div>
       <div class="sv-hw sv-3">
         {g.films.map(([h, p]) => (
           <div><h3>{h}</h3><p>{p}</p></div>
