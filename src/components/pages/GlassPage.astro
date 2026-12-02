@@ -5,16 +5,8 @@ import { t, link, type Lang } from '../../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang);
 const g = s.glassPage;
-// line icons for the service cards, drawn in the same style as the window type icons
-const icons: Record<string, string> = {
-  sealed: '<rect x="8" y="8" width="84" height="84" stroke-width="2.5"/><rect x="18" y="18" width="64" height="64" stroke-width="1.2"/><path d="M28 60c4-6 10-6 14 0s10 6 14 0 10-6 14 0M28 46c4-6 10-6 14 0s10 6 14 0 10-6 14 0" stroke-width="1.4" stroke-dasharray="3 3"/>',
-  wood: '<rect x="12" y="8" width="76" height="84" stroke-width="2.5"/><path d="M50 8v84M12 50h76" stroke-width="2"/><path d="M60 18l8 12-6 6 10 10" stroke-width="1.4"/>',
-  mirrors: '<rect x="22" y="8" width="56" height="84" rx="4" stroke-width="2.5"/><path d="M34 34l20-14M34 50l30-21M46 58l18-12" stroke-width="1.4"/>',
-  shower: '<path d="M18 92V20a10 10 0 0 1 20 0v4" stroke-width="2.5"/><path d="M30 24h16" stroke-width="2.5"/><path d="M33 32v6M38 32v8M43 32v6" stroke-width="1.4"/><rect x="56" y="12" width="30" height="80" stroke-width="2"/><path d="M62 28l14-10M62 42l18-13" stroke-width="1.2"/>',
-  sliding: '<rect x="10" y="10" width="44" height="80" stroke-width="2.5"/><rect x="46" y="14" width="44" height="76" stroke-width="2"/><path d="M60 52h22M76 46l6 6-6 6" stroke-width="1.6"/>',
-  office: '<rect x="8" y="10" width="56" height="70" stroke-width="2"/><path d="M16 22l14-10M16 36l22-16" stroke-width="1.2"/><path d="M40 92V66h52v26M40 74h52" stroke-width="2.5"/><rect x="62" y="54" width="18" height="12" stroke-width="1.6"/>',
-};
-const ids = ['sealed', 'wood', 'mirrors', 'tempered'] as const;
+// a picture per service card (AI-generated illustrations, 4:3), file names in public/images/glass/
+const photos: Record<string, string> = { sealed: 'sealed-unit', wood: 'wooden-window', mirrors: 'mirror', shower: 'shower', sliding: 'sliding-door', office: 'home-office' };
 const target = (id: string) => (id === 'shower' || id === 'sliding' || id === 'office' ? 'tempered' : id);
 ---
 <Base title={g.title} description={s.desc.glass} lang={lang} path="/glass" crumbs={[[s.nav.glass, '/glass']]}>
@@ -35,11 +27,13 @@ const target = (id: string) => (id === 'shower' || id === 'sliding' || id === 'o
       <div class="head-row" style="margin-top:0"><h2>{g.servicesH}</h2></div>
       <div class="cards gl-cards">
         {g.services.map(([id, h, p]) => (
-          <a class="card type-card gl-card" href={`#${target(id)}`}>
-            <svg viewBox="0 0 100 100" fill="none" stroke="#c9cdd2" aria-hidden="true" set:html={icons[id]} />
+          <a class="card gl-card" href={`#${target(id)}`}>
+            <div class="gl-photo"><img src={`/images/glass/${photos[id]}-card.webp`} alt={h} width="760" height="570" loading="lazy" decoding="async" /></div>
+            <div class="gl-card-body">
             <h3>{h}</h3>
             <p>{p}</p>
             <span class="more">{g.details} →</span>
+            </div>
           </a>
         ))}
       </div>
@@ -47,8 +41,13 @@ const target = (id: string) => (id === 'shower' || id === 'sliding' || id === 'o
 
     <section class="panel gl-block" id="sealed">
       <span class="kicker">{g.services[0][1]}</span>
-      <h2>{g.sealedH}</h2>
-      <p class="gl-lead">{g.sealedP}</p>
+      <div class="gl-intro">
+        <div>
+          <h2>{g.sealedH}</h2>
+          <p class="gl-lead">{g.sealedP}</p>
+        </div>
+        <img src="/images/glass/sealed-unit.webp" alt={g.sealedAlt} width="1448" height="1086" loading="lazy" decoding="async" class="gl-big" />
+      </div>
       <div class="gl-cols">
         <div><h3>{g.signsH}</h3><ul class="checklist">{g.signs.map((x) => <li>{x}</li>)}</ul></div>
         <div><h3>{g.whyH}</h3><ul class="checklist">{g.why.map((x) => <li>{x}</li>)}</ul>
