@@ -30,6 +30,7 @@ const types = ['casement', 'awning', 'picture', 'fixed'] as const;
       <div>
         <h2>{s.windows.glassH}</h2>
         <ul class="checklist">{s.windows.glass.map((x) => <li>{x}</li>)}</ul>
+        <a href={link(lang, '/glass')} class="more">{s.glassPage.linkLong} →</a>
       </div>
       <div>
         <h2>{s.windows.frameH}</h2>

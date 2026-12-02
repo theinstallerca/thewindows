@@ -44,7 +44,7 @@ const thumb = (src: string) => src.replace('/gallery/', '/gallery/thumbs/');
 const first = new Set(cols.map((c) => c[0]?.i).filter((i) => i !== undefined));
 const placeholders = ['hero', 'corner', 'handle', 'casement', 'awning', 'picture'] as const;
 ---
-<Base title={s.gallery.title} description={s.desc.gallery} lang={lang} path="/gallery">
+<Base title={s.gallery.title} description={s.desc.gallery} lang={lang} path="/projects">
   <section class="section">
     <div class="container">
       <div class="section-head">
