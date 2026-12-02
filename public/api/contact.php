@@ -31,7 +31,6 @@ $clean = static function (string $key, int $max = 500): string {
 $name    = $clean('name', 100);
 $email   = $clean('email', 150);
 $phone   = $clean('phone', 40);
-$address = $clean('address', 200);
 $message = mb_substr(trim((string)($_POST['message'] ?? '')), 0, 3000);
 $lang    = ($clean('lang', 5) === 'uk') ? 'UA' : 'EN';
 
@@ -43,7 +42,6 @@ $body  = "New request from thewindows.ca\n\n";
 $body .= "Name:     $name\n";
 $body .= "Email:    $email\n";
 $body .= "Phone:    $phone\n";
-$body .= "Address:  $address\n";
 $body .= "\n";
 $body .= "Details:\n$message\n\n";
 $body .= "---\nIP: " . ($_SERVER['REMOTE_ADDR'] ?? '') . "\nTime: " . date('Y-m-d H:i:s') . "\n";
