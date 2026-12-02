@@ -8,7 +8,7 @@ const g = s.servicePage;
 // a picture per service card (AI-generated illustrations, 4:3), public/images/service/<id>.webp and <id>-card.webp
 const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'seal' : id === 'frame' || id === 'trim' ? 'repair' : id);
 ---
-<Base title={g.title} description={s.desc.service} lang={lang} path="/service" crumbs={[[s.nav.service, '/service']]}>
+<Base title={g.title} description={s.desc.service} lang={lang} path="/service" image="/images/service/share.jpg" crumbs={[[s.nav.service, '/service']]}>
   <section class="section gl-hero">
     <div class="container">
       <span class="mono">{g.kicker}</span>
@@ -25,9 +25,9 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
     <section>
       <div class="head-row" style="margin-top:0"><h2>{g.servicesH}</h2></div>
       <div class="cards gl-cards">
-        {g.services.map(([id, h, p]) => (
+        {g.services.map(([id, h, p, alt]) => (
           <a class="card gl-card" href={`#${target(id)}`}>
-            <div class="gl-photo"><img src={`/images/service/${id}-card.webp`} alt={h} width="760" height="570" loading="lazy" decoding="async" /></div>
+            <div class="gl-photo"><img src={`/images/service/${id}-card.webp`} alt={alt} width="760" height="570" loading="lazy" decoding="async" /></div>
             <div class="gl-card-body">
               <h3>{h}</h3>
               <p>{p}</p>

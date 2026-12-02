@@ -80,11 +80,11 @@
   "date": "2026-12-02"
  },
  "https://thewindows.ca/glass": {
-  "fp": "deb64ef7450f30b270d0833a491144d9782ab801",
+  "fp": "1d64e5750377a35666be5670e385b5589f1758b5",
   "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/glass": {
-  "fp": "727ec2a5dd807cdedbbc328426cedea4cf7ac0e2",
+  "fp": "54fdac82af8c16da8fec6c665ecb696d395f55ea",
   "date": "2026-12-02"
  },
  "https://thewindows.ca/projects": {
@@ -96,11 +96,11 @@
   "date": "2026-12-02"
  },
  "https://thewindows.ca/service": {
-  "fp": "1a15c87c5e688c6bf0fd6db29729e015f1351603",
+  "fp": "e8a0988806d7bfce7c9842cdd32512c6f6fa2db7",
   "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/service": {
-  "fp": "dba339413c64174150b22ac860e6c0addd71e1b8",
+  "fp": "6f78aa123dc7688162aab38a233fdcaa2f79ef2a",
   "date": "2026-12-02"
  }
 }
