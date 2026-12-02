@@ -85,6 +85,18 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/glass"/>
   </url>
   <url>
+    <loc>https://thewindows.ca/service</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/service"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/service"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/service</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/service"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/service"/>
+  </url>
+  <url>
     <loc>https://thewindows.ca/projects</loc>
     <lastmod>2026-12-02</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/projects"/>

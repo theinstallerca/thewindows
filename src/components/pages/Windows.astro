@@ -35,6 +35,7 @@ const types = ['casement', 'awning', 'picture', 'fixed'] as const;
       <div>
         <h2>{s.windows.frameH}</h2>
         <ul class="checklist">{s.windows.frame.map((x) => <li>{x}</li>)}</ul>
+        <a href={link(lang, '/service')} class="more">{s.servicePage.linkLong} →</a>
       </div>
     </div>
   </section>
