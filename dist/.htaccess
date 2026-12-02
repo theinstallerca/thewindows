@@ -9,8 +9,8 @@ RewriteRule ^gallery/?$ /projects [R=301,L]
 RewriteRule ^ua/gallery/?$ /ua/projects [R=301,L]
 
 # Extra domains, once each is added in cPanel as an alias of thewindows.ca (they do nothing until then).
-# vikna.ca ("windows" in Ukrainian): the Ukrainian site, permanently.
-RewriteCond %{HTTP_HOST} ^(www\.)?vikna\.ca$ [NC]
+# vikna.ca and vikno.ca ("windows" / "window" in Ukrainian): the Ukrainian site, permanently.
+RewriteCond %{HTTP_HOST} ^(www\.)?vikn[ao]\.ca$ [NC]
 RewriteRule ^ https://thewindows.ca/ua/ [R=301,L]
 # dveri.ca ("doors") and winnipegdoors.ca: no doors pages yet, so the contact page in the matching language.
 # Temporary (302) on purpose: browsers do not remember it, so it can point at the doors pages later.
