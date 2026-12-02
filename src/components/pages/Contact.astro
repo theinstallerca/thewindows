@@ -39,15 +39,6 @@ const s = t(lang);
           </div>
           <div><label for="email">{s.contact.email}</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
           <div><label for="address">{s.contact.address}</label><input id="address" name="address" autocomplete="street-address" /></div>
-          <div class="form-row">
-            <div><label for="count">{s.contact.count}</label><input id="count" name="count" type="number" min="1" /></div>
-            <div>
-              <label for="project">{s.contact.project}</label>
-              <select id="project" name="project">
-                {s.contact.projects.map((p) => <option>{p}</option>)}
-              </select>
-            </div>
-          </div>
           <div><label for="message">{s.contact.details}</label><textarea id="message" name="message" rows="5" placeholder={s.contact.placeholder}></textarea></div>
           <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
           <div><button type="submit" class="btn btn-solid">{s.contact.send}</button></div>

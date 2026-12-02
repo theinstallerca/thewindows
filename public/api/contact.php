@@ -32,8 +32,6 @@ $name    = $clean('name', 100);
 $email   = $clean('email', 150);
 $phone   = $clean('phone', 40);
 $address = $clean('address', 200);
-$count   = $clean('count', 10);
-$project = $clean('project', 60);
 $message = mb_substr(trim((string)($_POST['message'] ?? '')), 0, 3000);
 $lang    = ($clean('lang', 5) === 'uk') ? 'UA' : 'EN';
 
@@ -41,13 +39,12 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     fail(400, 'Name and a valid email are required');
 }
 
-$body  = "New quote request from thewindows.ca\n\n";
+$body  = "New request from thewindows.ca\n\n";
 $body .= "Name:     $name\n";
 $body .= "Email:    $email\n";
 $body .= "Phone:    $phone\n";
 $body .= "Address:  $address\n";
-$body .= "Windows:  $count\n";
-$body .= "Project:  $project\n\n";
+$body .= "\n";
 $body .= "Details:\n$message\n\n";
 $body .= "---\nIP: " . ($_SERVER['REMOTE_ADDR'] ?? '') . "\nTime: " . date('Y-m-d H:i:s') . "\n";
 
