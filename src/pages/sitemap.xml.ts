@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { link } from '../i18n';
 
 const site = 'https://thewindows.ca';
-const pages = ['/', '/windows', '/casement-windows', '/awning-windows', '/picture-windows', '/fixed-windows', '/gallery', '/about', '/estimate', '/contact'];
+const pages = ['/', '/windows', '/casement-windows', '/awning-windows', '/picture-windows', '/fixed-windows', '/glass', '/projects', '/about', '/estimate', '/contact'];
 
 export const GET: APIRoute = () => {
   // placeholder date: scripts/lastmod.mjs replaces it after the build with when each page really changed

@@ -109,6 +109,17 @@ const hLine = (x1: number, x2: number, y: number) => `M${x1} ${y}H${x2}M${x1} ${
     </section>
   </div>
 
+  <div class="container">
+    <section class="panel gl-home">
+      <div>
+        <span class="kicker">{s.glassPage.homeKicker}</span>
+        <h2>{s.glassPage.homeH}</h2>
+        <p>{s.glassPage.homeP}</p>
+      </div>
+      <a href={link(lang, '/glass')} class="btn btn-solid">{s.glassPage.linkShort} →</a>
+    </section>
+  </div>
+
   <section class="section">
     <div class="container split">
       <div class="media photo"><img src="/images/windows/casement-inside.webp" width="576" height="900" alt={h.detailsAlt} loading="lazy" /></div>

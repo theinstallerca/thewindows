@@ -4,6 +4,10 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.thewindows\.ca$ [NC]
 RewriteRule ^(.*)$ https://thewindows.ca/$1 [R=301,L]
 
+# Gallery was renamed Projects: old addresses move permanently.
+RewriteRule ^gallery/?$ /projects [R=301,L]
+RewriteRule ^ua/gallery/?$ /ua/projects [R=301,L]
+
 # Extra domains, once each is added in cPanel as an alias of thewindows.ca (they do nothing until then).
 # vikna.ca ("windows" in Ukrainian): the Ukrainian site, permanently.
 RewriteCond %{HTTP_HOST} ^(www\.)?vikna\.ca$ [NC]

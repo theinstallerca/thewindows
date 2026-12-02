@@ -1,51 +1,51 @@
 {
  "https://thewindows.ca/": {
-  "fp": "cadba82dc69b60cb65c76a7b35d3f336c4e541e9",
-  "date": "2026-11-26"
+  "fp": "1e6f42a4754aca0bb8e3f35fdd9f513003d98cf6",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/": {
-  "fp": "57f2899a3b4f72f45cbc849429c2d9d0752e25f5",
-  "date": "2026-11-26"
+  "fp": "dc42818c11a7cc18b87ee4b375f243ef5c668e2c",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/windows": {
-  "fp": "bb188c778b18dba234b8d891363b631dca8d2433",
-  "date": "2026-11-26"
+  "fp": "b7bf056c1cf33968729911aed8af52079f3014b0",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/windows": {
-  "fp": "b9801c3712438216fcb7f1ddf4b652e1077bad0b",
-  "date": "2026-11-26"
+  "fp": "ac6b26d582c513833ca9241a239a8b0f3e475f43",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/casement-windows": {
-  "fp": "3f5c1e2695f771cb9e045630fffa23e7ac33cab6",
-  "date": "2026-11-26"
+  "fp": "4a7e0c7af35ae80653712f930952f681f8d81962",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/casement-windows": {
-  "fp": "77dee3f59767ca046d5e9966e5f25093dea74f46",
-  "date": "2026-11-26"
+  "fp": "a8575bd3cfa880d96a44dddab39ee9df2e517512",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/awning-windows": {
-  "fp": "64d473d963d0c89583a2a0ea09dae8b1ddad2ca2",
-  "date": "2026-11-26"
+  "fp": "2860edb549959507fdf4f43dfb2cabb3e184e3ca",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/awning-windows": {
-  "fp": "b2a643ffa3b3f3f40ca739635b758812216e2755",
-  "date": "2026-11-26"
+  "fp": "75c33f83e8717171425e798d90e95df7bf0ad709",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/picture-windows": {
-  "fp": "0d01ca343407342c6367551d782c5eeb8b152509",
-  "date": "2026-11-26"
+  "fp": "3bf223f276687891c14e73479c1db61a51fffcc8",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/picture-windows": {
-  "fp": "0a2fc2c4a0ca2ac88bae54fc54589a0fd4d09bd5",
-  "date": "2026-11-26"
+  "fp": "a8ab43165fa715315ad26cab8c1f87c9fad13930",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/fixed-windows": {
-  "fp": "fd74b8e53bb8dc2ea4ae3ffcbb26af23827b9dc4",
-  "date": "2026-11-26"
+  "fp": "0fd66273bb992014ca4b31af88c49151618fddc6",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/fixed-windows": {
-  "fp": "eac0fe2e6afdaace842fb3bcfa3c429b3b843f2d",
-  "date": "2026-11-26"
+  "fp": "2621f5685e9107dae776348f9aeadd47142e7031",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/gallery": {
   "fp": "e4030fde1b7ecdb11a5a947270d2ed43f87ab0c3",
@@ -72,11 +72,27 @@
   "date": "2026-11-26"
  },
  "https://thewindows.ca/contact": {
-  "fp": "132407f4bfb4c7dfb142006d4941a81406b4fbff",
-  "date": "2026-11-26"
+  "fp": "4ddebc6181d75bcf5f7e51a75dc55c939855291a",
+  "date": "2026-12-02"
  },
  "https://thewindows.ca/ua/contact": {
-  "fp": "1d67356e4a568ebbb9cd027cf6908b7780b9b909",
-  "date": "2026-11-26"
+  "fp": "dc371da35c686f55b098c1c0c38a3cbd07cb4f3c",
+  "date": "2026-12-02"
+ },
+ "https://thewindows.ca/glass": {
+  "fp": "61de956afe2228e1b386907fb76049ac46dc1ada",
+  "date": "2026-12-02"
+ },
+ "https://thewindows.ca/ua/glass": {
+  "fp": "24c594c1efc8871f6f34e6567a1bd82b3064a536",
+  "date": "2026-12-02"
+ },
+ "https://thewindows.ca/projects": {
+  "fp": "d0522e1f32befec3bc16b33b2844fe42894809a7",
+  "date": "2026-12-02"
+ },
+ "https://thewindows.ca/ua/projects": {
+  "fp": "e2e822f325c5549babe6f80281c496047492c39c",
+  "date": "2026-12-02"
  }
 }
