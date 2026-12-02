@@ -9,7 +9,7 @@ const g = s.glassPage;
 const photos: Record<string, string> = { sealed: 'sealed-unit', wood: 'wooden-window', mirrors: 'mirror', shower: 'shower', sliding: 'sliding-door', office: 'home-office' };
 const target = (id: string) => (id === 'shower' || id === 'sliding' || id === 'office' ? 'tempered' : id);
 ---
-<Base title={g.title} description={s.desc.glass} lang={lang} path="/glass" crumbs={[[s.nav.glass, '/glass']]}>
+<Base title={g.title} description={s.desc.glass} lang={lang} path="/glass" image="/images/glass/share.jpg" crumbs={[[s.nav.glass, '/glass']]}>
   <section class="section gl-hero">
     <div class="container">
       <span class="mono">{g.kicker}</span>
@@ -26,9 +26,9 @@ const target = (id: string) => (id === 'shower' || id === 'sliding' || id === 'o
     <section>
       <div class="head-row" style="margin-top:0"><h2>{g.servicesH}</h2></div>
       <div class="cards gl-cards">
-        {g.services.map(([id, h, p]) => (
+        {g.services.map(([id, h, p, alt]) => (
           <a class="card gl-card" href={`#${target(id)}`}>
-            <div class="gl-photo"><img src={`/images/glass/${photos[id]}-card.webp`} alt={h} width="760" height="570" loading="lazy" decoding="async" /></div>
+            <div class="gl-photo"><img src={`/images/glass/${photos[id]}-card.webp`} alt={alt} width="760" height="570" loading="lazy" decoding="async" /></div>
             <div class="gl-card-body">
             <h3>{h}</h3>
             <p>{p}</p>
@@ -62,7 +62,8 @@ const target = (id: string) => (id === 'shower' || id === 'sliding' || id === 'o
         <span class="kicker">{g.services[1][1]}</span>
         <h2>{g.woodH}</h2>
         {g.woodP.map((x) => <p>{x}</p>)}
-        <a href={link(lang, '/windows')} class="more">{g.seeWindows} →</a>
+        <a href={link(lang, '/windows')} class="more">{g.seeWindows} →</a><br />
+        <a href={link(lang, '/service')} class="more">{s.servicePage.linkLong} →</a>
       </div>
       <div class="panel gl-block" id="mirrors">
         <span class="kicker">{g.services[2][1]}</span>
