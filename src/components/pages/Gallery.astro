@@ -99,8 +99,9 @@ const placeholders = ['hero', 'corner', 'handle', 'casement', 'awning', 'picture
     import { createZoom } from '../../scripts/zoom';
     const zoomEl = document.getElementById('zoom');
     if (zoomEl) {
-      // stepping follows the gallery's own order, not the order of the columns
-      const figs = [...document.querySelectorAll<HTMLElement>('.gallery figure[data-src]')].sort((a, b) => +a.dataset.i! - +b.dataset.i!);
+      // stepping follows the photos as they sit on the page: down the first column, then the next
+      // (on a phone, where the columns stack, that is simply top to bottom)
+      const figs = [...document.querySelectorAll<HTMLElement>('.gallery figure[data-src]')];
       const title = zoomEl.querySelector<HTMLElement>('.zoom-title')!;
       let at = 0;
       const d = (i: number) => figs[i].dataset;
