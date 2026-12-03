@@ -20,7 +20,7 @@ const en = {
     casement: 'Casement windows in custom PVC, made in Winnipeg: side-hinged and crank-operated, with the tightest seal of any opening window. Section, sizes and options.',
     awning: 'Awning windows in custom PVC, made in Winnipeg: top-hinged, they open outward and can stay open in light rain. Ideal above picture windows and in basements.',
     picture: 'Picture windows in custom PVC, made in Winnipeg: fixed glass in our narrowest frame for the most glass and light. Section, sizes and options.',
-    fixed: 'Fixed PVC windows made in Winnipeg: glass that does not open, in a frame that looks like a casement from outside, so it lines up with opening units beside it.',
+    fixed: 'Fixed PVC windows made in Winnipeg: glass that does not open, in a frame that looks like a casement from outside, so it lines up with a casement unit beside it.',
     glass: 'Foggy sealed units replaced, old wooden windows reglazed, and mirrors and tempered glass for showers, sliding doors and home offices in Winnipeg.',
     service: 'Window repair and service in Winnipeg: hardware for casement, awning, hopper and sliding windows, weatherstrip, caulking, frame and trim repair, glass film.',
     gallery: 'Casement, picture, awning and bay window combinations in custom PVC, shown on homes with siding, brick and stucco walls.',
@@ -66,7 +66,7 @@ const en = {
     casement: ['Casement', 'Hinged on the side and cranks open outward. The best seal of any opening window — ideal for bedrooms and living rooms.'],
     awning: ['Awning', 'Hinged at the top, opens outward from the bottom. Can stay open in the rain; common in kitchens, bathrooms and basements.'],
     picture: ['Picture', 'Does not open. The narrowest frame and the most glass, for the most light.'],
-    fixed: ['Fixed', 'Does not open. From outside it looks like a casement, so it lines up with opening units beside it.'],
+    fixed: ['Fixed', 'Does not open. From outside it looks like a casement, so it lines up with a casement unit beside it.'],
   },
   typePages: {
     specOpens: 'Operation', specDepth: 'Frame depth', specSight: 'Frame edge to glass', specGlass: 'Glass', glassValue: 'Dual or triple glass sealed units',
