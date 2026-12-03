@@ -36,7 +36,9 @@ jobs:
             "$CPANEL/execute/VersionControl/update"
           cat update.json; echo
           jq -e '.status == 1' update.json > /dev/null || { echo "::error::cPanel could not pull the latest commit"; exit 1; }
-          echo "Server is now at: $(jq -r '.data.last_update.identifier // "?"' update.json)  (pushed: ${GITHUB_SHA})"
+          at=$(jq -r '.data.last_update.identifier // empty' update.json)
+          echo "Server is now at: ${at:-?}  (pushed: ${GITHUB_SHA})"
+          if [ -n "$at" ] && [ "$at" != "$GITHUB_SHA" ]; then echo "::warning::The server is not on the commit that was just pushed"; fi
 
       - name: Deploy it to the website
         run: |
