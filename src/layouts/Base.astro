@@ -180,10 +180,16 @@ const breadcrumbs = crumbs && {
 
       const btn = document.querySelector('.nav-toggle');
       const nav = document.getElementById('nav');
-      btn?.addEventListener('click', () => {
-        const open = nav!.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(open));
-      });
+      // Phone menu: when open it fills the screen below the header, and the page behind does not scroll.
+      const setMenu = (open: boolean) => {
+        if (open) nav!.style.setProperty('--nav-h', innerHeight - nav!.parentElement!.parentElement!.getBoundingClientRect().bottom + 'px');
+        nav!.classList.toggle('open', open);
+        document.documentElement.classList.toggle('nav-open', open);
+        btn?.setAttribute('aria-expanded', String(open));
+      };
+      btn?.addEventListener('click', () => setMenu(!nav!.classList.contains('open')));
+      addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav?.classList.contains('open')) setMenu(false); });
+      addEventListener('resize', () => { if (nav?.classList.contains('open')) setMenu(innerWidth < 1024); });
       // Navigate on pointer release anywhere inside a menu item (more robust than relying on the browser's native link hit-test).
       nav?.addEventListener('pointerup', (e) => {
         const a = (e.target as HTMLElement).closest('a');

@@ -4,6 +4,14 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.thewindows\.ca$ [NC]
 RewriteRule ^(.*)$ https://thewindows.ca/$1 [R=301,L]
 
+# Always https: http://thewindows.ca/about -> https://thewindows.ca/about (301, permanent).
+# The certificate's own renewal checks (/.well-known/) are left alone.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTP_HOST} ^thewindows\.ca$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://thewindows.ca/$1 [R=301,L]
+
 # Gallery was renamed Projects: old addresses move permanently.
 RewriteRule ^gallery/?$ /projects [R=301,L]
 RewriteRule ^ua/gallery/?$ /ua/projects [R=301,L]
@@ -28,7 +36,13 @@ RewriteCond %{REQUEST_URI} !^/google[0-9a-f]+\.html$ [NC]
 RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 
-# Serve /about as about.html, etc.
+# /about/ -> /about (301, permanent). Real folders (/ua/) keep their slash.
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Serve /about as about.html, etc. (An address already ending in .html is not rewritten again,
+# so a wrong address ends as "page not found" instead of looping into a server error.)
+RewriteCond %{REQUEST_URI} !\.html$
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
