@@ -1,0 +1,59 @@
+# Deploys thewindows.ca after every push to main (a merged pull request).
+# It asks cPanel to pull the latest commit into its copy of the repo and then run
+# .cpanel.yml, which copies dist/ to the website: the same as "Update from Remote"
+# and "Deploy HEAD Commit" in cPanel > Git Version Control.
+# Needs the repository secret CPANEL_TOKEN (cPanel > Security > Manage API Tokens).
+name: Deploy to thewindows.ca
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CPANEL: https://thewindows.ca:2083
+      CPANEL_USER: wwwrvugc
+      REPO_PATH: /home/wwwrvugc/repos/thewindows
+      CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+    steps:
+      - name: Check the token is set
+        run: |
+          if [ -z "$CPANEL_TOKEN" ]; then echo "::error::Repository secret CPANEL_TOKEN is missing"; exit 1; fi
+
+      - name: Pull the latest commit on the server
+        run: |
+          curl -sS --fail-with-body --retry 3 --retry-delay 5 -o update.json \
+            -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" \
+            --data-urlencode "repository_root=$REPO_PATH" --data-urlencode "branch=main" \
+            "$CPANEL/execute/VersionControl/update"
+          cat update.json; echo
+          jq -e '.status == 1' update.json > /dev/null || { echo "::error::cPanel could not pull the latest commit"; exit 1; }
+          echo "Server is now at: $(jq -r '.data.last_update.identifier // "?"' update.json)  (pushed: ${GITHUB_SHA})"
+
+      - name: Deploy it to the website
+        run: |
+          curl -sS --fail-with-body --retry 3 --retry-delay 5 -o deploy.json \
+            -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" \
+            --data-urlencode "repository_root=$REPO_PATH" \
+            "$CPANEL/execute/VersionControlDeployment/create"
+          cat deploy.json; echo
+          jq -e '.status == 1' deploy.json > /dev/null || { echo "::error::cPanel could not start the deployment"; exit 1; }
+          id=$(jq -r '.data.deploy_id // empty' deploy.json)
+          # The deployment runs in the background on the server; wait up to 2 minutes for its result.
+          for i in $(seq 1 24); do
+            sleep 5
+            curl -sS -o list.json -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" "$CPANEL/execute/VersionControlDeployment/retrieve" || continue
+            d=$(jq -c --arg id "$id" '[.data[]? | select((.deploy_id|tostring) == $id)][0] // empty' list.json)
+            [ -z "$d" ] && continue
+            if [ "$(jq -r '.timestamps.succeeded // empty' <<<"$d")" != "" ]; then echo "Deployed."; exit 0; fi
+            if [ "$(jq -r '(.timestamps.failed // .timestamps.canceled) // empty' <<<"$d")" != "" ]; then echo "$d"; echo "::error::Deployment failed on the server"; exit 1; fi
+          done
+          echo "::warning::Deployment started but no result after 2 minutes; check cPanel > Git Version Control"
