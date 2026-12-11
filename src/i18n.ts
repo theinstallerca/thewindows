@@ -32,7 +32,6 @@ const en = {
   notFound: { title: 'Page not found', h1: 'Page not found', p: 'The page you were looking for has moved or never existed.', home: 'Go to the home page', windows: 'See window types' },
   home: {
     title: 'Custom PVC Windows, Made in Winnipeg',
-    kicker: 'Custom PVC windows — Winnipeg, Manitoba',
     h1: ['Custom', 'PVC windows'],
     lead: 'Manufactured in Winnipeg, measured to your exact openings and built to order. Professionally installed, or supply only.',
     estimate: 'Estimate online', types: 'Window types', quote: 'Request a quote',
@@ -303,7 +302,6 @@ const uk: typeof en = {
   notFound: { title: 'Сторінку не знайдено', h1: 'Сторінку не знайдено', p: 'Сторінку, яку ви шукали, перенесено або її ніколи не було.', home: 'На головну', windows: 'Типи вікон' },
   home: {
     title: 'Пластикові вікна, виготовлені у Вінніпезі',
-    kicker: 'Пластикові вікна на замовлення — Вінніпег, Манітоба',
     h1: ['Пластикові вікна', 'на замовлення'],
     lead: 'Виготовлені у Вінніпезі, точно за розміром ваших отворів. Професійний монтаж або лише постачання.',
     estimate: 'Розрахунок онлайн', types: 'Типи вікон', quote: 'Запросити ціну',

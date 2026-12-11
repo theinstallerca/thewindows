@@ -125,6 +125,7 @@ h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; }
 .hero-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2.5rem; align-items: center; padding: 2.5rem 0 3rem; }
 .hero h1 { font-size: clamp(2rem, 3.6vw, 2.95rem); text-wrap: balance; margin: 1.2rem 0 1.3rem; background: linear-gradient(180deg, #fff 30%, #8f959d); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero h1 span { display: block; }
+.hero-grid > div > h1:first-child { margin-top: 0; }
 .hero .lead { max-width: 470px; margin: 0; }
 .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
 .hero-points { list-style: none; margin: 2.75rem 0 0; padding: 0; border-top: 1px solid var(--line); }
