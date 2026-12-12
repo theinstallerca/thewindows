@@ -131,7 +131,7 @@ const hLine = (x1: number, x2: number, y: number) => `M${x1} ${y}H${x2}M${x1} ${
 
   <section class="section">
     <div class="container split">
-      <div class="media photo"><img src="/images/windows/casement-inside.webp" width="576" height="900" alt={h.detailsAlt} loading="lazy" /></div>
+      <div class="media photo"><img src="/images/windows/casement-inside.webp" srcset="/images/windows/casement-inside-300.webp 300w, /images/windows/casement-inside-450.webp 450w, /images/windows/casement-inside.webp 576w" sizes="(max-width: 860px) 45vw, 240px" width="576" height="900" alt={h.detailsAlt} loading="lazy" /></div>
       <div>
         <h2>{h.detailsH}</h2>
         <p>{h.detailsP}</p>
