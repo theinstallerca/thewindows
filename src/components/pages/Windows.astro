@@ -18,7 +18,7 @@ const types = ['casement', 'awning', 'picture', 'fixed'] as const;
           <article class="card">
             <TypeMedia kind={k} lang={lang} />
             <div class="body"><h3>{s.types[k][0]}</h3><p>{s.types[k][1]}</p></div>
-            <div class="foot"><a href={link(lang, typeSlug(k))} class="btn">{s.windows.more}</a></div>
+            <div class="foot"><a href={link(lang, typeSlug(k))} class="btn">{s.typePages[k].h1} →</a></div>
           </article>
         ))}
       </div>
