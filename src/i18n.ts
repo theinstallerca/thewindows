@@ -224,6 +224,7 @@ const en = {
     commH: 'Commercial projects',
     commP: 'Storefront, curtain wall and commercial glazing are handled by our partner company.',
     ctaH: 'Talk to us about your windows', ctaBtn: 'Get in touch',
+    photoAlt: 'PVC window frame on a workbench, with a profile rack and a corner welding machine behind it',
   },
   photo: { outside: 'seen from outside', inside: 'seen from inside' },
   estimate: {
@@ -494,6 +495,7 @@ const uk: typeof en = {
     commH: 'Комерційні проєкти',
     commP: 'Вітрини, фасадне та комерційне скління виконує наша партнерська компанія.',
     ctaH: 'Поговорімо про ваші вікна', ctaBtn: 'Зв’язатися',
+    photoAlt: 'Рама пластикового вікна на верстаті, позаду стелаж із профілем і зварювальний верстат',
   },
   photo: { outside: 'вигляд ззовні', inside: 'вигляд зсередини' },
   estimate: {
