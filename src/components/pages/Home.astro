@@ -37,7 +37,7 @@ const hLine = (x1: number, x2: number, y: number) => `M${x1} ${y}H${x2}M${x1} ${
       <div>
         <div class="hero-stage">
           <div class="shot">
-            <img src="/images/windows/casement-outside.webp" width="552" height="900" alt={h.photoAlt} fetchpriority="high" />
+            <img src="/images/windows/casement-outside.webp" srcset="/images/windows/casement-outside-300.webp 300w, /images/windows/casement-outside-450.webp 450w, /images/windows/casement-outside.webp 552w" sizes="min(374px, 62vw)" width="552" height="900" alt={h.photoAlt} fetchpriority="high" />
             {notes.map((n) => (
               <div class={`call ${n.side}`} style={`${n.side === 'r' ? `left:${n.x}%` : `right:${100 - n.x}%`};top:${n.y}%;--len:${n.len}`} aria-hidden="true">
                 <i></i><u></u><span class="mono">{n.text}</span>
@@ -68,7 +68,7 @@ const hLine = (x1: number, x2: number, y: number) => `M${x1} ${y}H${x2}M${x1} ${
         <a href={link(lang, '/estimate')} class="btn btn-solid">{h.estBtn} →</a>
       </div>
       <div class="est-shot">
-        <img src="/images/home/estimate-preview.webp" width="1184" height="605" alt={h.estAlt} loading="lazy" />
+        <img src="/images/home/estimate-preview.webp" srcset="/images/home/estimate-preview-600.webp 600w, /images/home/estimate-preview.webp 1184w" sizes="(max-width: 860px) 92vw, 600px" width="1184" height="605" alt={h.estAlt} loading="lazy" />
         <svg viewBox="0 0 592 302.4" aria-hidden="true" fill="none" stroke="#ff7d00" stroke-width="1.4" font-family="JetBrains Mono, monospace" font-size="14" font-weight="500">
           <path d={hLine(D.l, D.r, D.yTop) + hLine(D.l, D.j1, D.yBot) + hLine(D.j1, D.j2, D.yBot) + hLine(D.j2, D.r, D.yBot) + `M${D.xLeft} ${D.t}V${D.b}M${D.xLeft - 6} ${D.t}h12M${D.xLeft - 6} ${D.b}h12`} />
           <g fill="#ff7d00" stroke="none" text-anchor="middle">
