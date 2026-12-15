@@ -93,6 +93,7 @@ const colors = ['#f4f5f3', '#e9dfc8', '#c9b79a', '#4a3b32', '#26282b'];
             <div><label>{e.height} <span class="u"></span></label><input class="f-h" type="number" min="1" step="any" inputmode="decimal" /></div>
             <div><label>{e.qty}</label><input class="f-qty" type="number" min="1" value="1" /></div>
           </div>
+          <p class="size-hint">{e.sizeHint}</p>
           </div>
           <div class="grp">
           <h4 class="grp-h"><span>2</span>{e.grpUnits}</h4>
@@ -197,6 +198,11 @@ const colors = ['#f4f5f3', '#e9dfc8', '#c9b79a', '#4a3b32', '#26282b'];
     let n = 0, uid = 0; // n numbers the windows on screen; uid only ever grows, so field ids and radio groups never repeat
     const loadedAt = Date.now();
 
+    // Sizes are typed over the brickmould (OSM/BM). The 2" reno brickmould stands this far past the frame on each side,
+    // in inches: the same number as WEBSITE_BM_IN in the Fabrication app (server/lib/website.php), which prices the request.
+    const BM = 1.6339;
+    function bm() { return unit() === 'cm' ? BM * 2.54 : BM; }
+
     function unit() { return form.querySelector('input[name=unit]:checked').value; }
     function fmt(v) {
       if (!v) return '';
@@ -218,11 +224,18 @@ const colors = ['#f4f5f3', '#e9dfc8', '#c9b79a', '#4a3b32', '#26282b'];
       let w = +el.querySelector('.f-w').value || 0;
       if (!w && secN > 1 && !blanks) w = sum;                 // no overall width yet: the units add up to it
       const total = w || 36;                                   // 36 is what the drawing uses until a width is entered
+      // Widths cover the whole size, so the first and last unit also hold the brickmould; blank units get equal frames.
+      const edge = (i) => (i === 0 ? bm() : 0) + (i === secN - 1 ? bm() : 0);
+      const share = (rest, blank) => {
+        const idx = typed.map((_, i) => i).filter(blank), f = (rest - idx.reduce((a, i) => a + edge(i), 0)) / idx.length;
+        return (i) => (f > 0 ? f + edge(i) : rest / idx.length);
+      };
+      const even = () => typed.map((_, i) => share(total, () => true)(i));
       let widths, uwBad = false;
-      if (secN === 1 || !sum) widths = typed.map(() => total / secN);
-      else if (blanks && sum < total) widths = typed.map((v) => v || (total - sum) / blanks);
+      if (secN === 1 || !sum) widths = even();
+      else if (blanks && sum < total) { const rest = share(total - sum, (i) => !typed[i]); widths = typed.map((v, i) => v || rest(i)); }
       else if (!blanks && Math.abs(sum - total) < 0.02) widths = typed;
-      else { uwBad = !!w; widths = blanks ? typed.map(() => total / secN) : typed.map((v) => v * total / sum); }
+      else { uwBad = !!w; widths = blanks ? even() : typed.map((v) => v * total / sum); }
       return {
         qty: +el.querySelector('.f-qty').value || 1,
         w, widths, uwBad, uwTyped: typed,
@@ -233,7 +246,7 @@ const colors = ['#f4f5f3', '#e9dfc8', '#c9b79a', '#4a3b32', '#26282b'];
       };
     }
 
-    // Draws the window like the shop's fabrication sheet: frame, sections, LH/RH/AWN/PIC symbols, dimension lines.
+    // Draws the window like the shop's fabrication sheet: brickmould (its outside is the size typed), frame, sections, LH/RH/AWN/PIC symbols, dimension lines.
     // On the page the drawing is light lines straight on the dark panel; the copy emailed to the
     // office (sheet = true) is dark lines on a white sheet.
     function svgFor(d, sheet) {
@@ -243,18 +256,27 @@ const colors = ['#f4f5f3', '#e9dfc8', '#c9b79a', '#4a3b32', '#26282b'];
       const sc = Math.min(aw / w, ah / h);
       const fw = w * sc, fh = h * sc;
       const x0 = pad.l + (aw - fw) / 2, y0 = pad.t + (ah - fh) / 2;
-      const fr = Math.max(6, Math.min(14, fw * 0.035)); // frame thickness px
+      const b = Math.max(3, Math.min(bm() * sc, fw * 0.15, fh * 0.15));          // brickmould past the frame, px
+      const ix0 = x0 + b, iy0 = y0 + b, ifw = fw - 2 * b, ifh = fh - 2 * b;       // the frame
+      const fr = Math.max(5, Math.min(14, ifw * 0.035)); // frame thickness px
       const ink = sheet ? '#1c1c1c' : '#e9eaec', dim = sheet ? '#1f5fbf' : '#ff7d00', glass = sheet ? '#e9f0f7' : 'rgba(255,255,255,.06)';
       let o = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif" font-size="13">`;
       o += `<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,5 L10,2 L10,8 z" fill="${dim}"/></marker></defs>`;
       if (sheet) o += `<rect width="${W}" height="${H}" fill="#fff"/>`;
-      o += `<rect x="${x0}" y="${y0}" width="${fw}" height="${fh}" fill="${glass}" stroke="${ink}" stroke-width="2"/>`;
-      o += `<rect x="${x0 + fr}" y="${y0 + fr}" width="${fw - 2 * fr}" height="${fh - 2 * fr}" fill="none" stroke="${ink}" stroke-width="1"/>`;
-      const tw = d.widths.reduce((a, b) => a + b, 0);
-      const sws = d.widths.map((v) => (fw - 2 * fr) * v / tw);
+      const mould = sheet ? '#f4f4f2' : 'rgba(255,255,255,.12)';
+      o += `<rect x="${x0}" y="${y0}" width="${fw}" height="${fh}" fill="${mould}" stroke="${ink}" stroke-width="1.4"/>`;
+      // mitred corners of the brickmould
+      [[x0, y0, 1, 1], [x0 + fw, y0, -1, 1], [x0, y0 + fh, 1, -1], [x0 + fw, y0 + fh, -1, -1]].forEach(([cx, cy, sx, sy]) => {
+        o += `<line x1="${cx}" y1="${cy}" x2="${cx + sx * b}" y2="${cy + sy * b}" stroke="${ink}" stroke-width="0.8"/>`;
+      });
+      o += `<rect x="${ix0}" y="${iy0}" width="${ifw}" height="${ifh}" fill="${glass}" stroke="${ink}" stroke-width="2"/>`;
+      o += `<rect x="${ix0 + fr}" y="${iy0 + fr}" width="${ifw - 2 * fr}" height="${ifh - 2 * fr}" fill="none" stroke="${ink}" stroke-width="1"/>`;
+      // where the units meet, across the whole size (the end units hold the brickmould)
+      const tw = d.widths.reduce((a, v) => a + v, 0);
+      const at = d.widths.map((_, i) => x0 + fw * d.widths.slice(0, i).reduce((a, v) => a + v, 0) / tw).concat(x0 + fw);
       const labels = { casementL: 'LH', casementR: 'RH', awning: 'AWN', picture: 'PIC', fixed: 'FIX', none: '' };
       for (let i = 0; i < d.sections; i++) {
-        const sw = sws[i], sx = x0 + fr + sws.slice(0, i).reduce((a, b) => a + b, 0), sy = y0 + fr, sh = fh - 2 * fr;
+        const sx = i ? at[i] : ix0 + fr, sw = (i < d.sections - 1 ? at[i + 1] : ix0 + ifw - fr) - sx, sy = iy0 + fr, sh = ifh - 2 * fr;
         if (i > 0) o += `<line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy + sh}" stroke="${ink}" stroke-width="2"/>`;
         const t = d.types[i] || 'none';
         const m = Math.min(10, sw * 0.08);
@@ -273,8 +295,8 @@ const colors = ['#f4f5f3', '#e9dfc8', '#c9b79a', '#4a3b32', '#26282b'];
         // section width dimension (only when >1 section)
         if (d.sections > 1 && d.w) {
           const yd = y0 - 14;
-          o += `<line x1="${sx}" y1="${yd}" x2="${sx + sw}" y2="${yd}" stroke="${dim}" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>`;
-          o += `<text x="${sx + sw / 2}" y="${yd - 4}" text-anchor="middle" fill="${dim}" font-size="11">${fmt(d.widths[i])}</text>`;
+          o += `<line x1="${at[i]}" y1="${yd}" x2="${at[i + 1]}" y2="${yd}" stroke="${dim}" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>`;
+          o += `<text x="${(at[i] + at[i + 1]) / 2}" y="${yd - 4}" text-anchor="middle" fill="${dim}" font-size="11">${fmt(d.widths[i])}</text>`;
         }
       }
       // overall width (top) and height (left)
@@ -290,6 +312,7 @@ const colors = ['#f4f5f3', '#e9dfc8', '#c9b79a', '#4a3b32', '#26282b'];
         o += `<line x1="${xd - 5}" y1="${y0}" x2="${x0}" y2="${y0}" stroke="${dim}" stroke-width="0.6"/><line x1="${xd - 5}" y1="${y0 + fh}" x2="${x0}" y2="${y0 + fh}" stroke="${dim}" stroke-width="0.6"/>`;
         o += `<text x="${xd - 6}" y="${y0 + fh / 2}" text-anchor="middle" fill="${dim}" font-size="12" transform="rotate(-90 ${xd - 6} ${y0 + fh / 2})">${fmt(d.h)}</text>`;
       }
+      if (sheet) o += `<text x="8" y="${H - 8}" fill="#777" font-size="10">Sizes over the 2&quot; brickmould (OSM/BM)</text>`;
       o += `<text x="${W - 8}" y="${H - 8}" text-anchor="end" fill="${sheet ? '#999' : '#5d636b'}" font-size="10">thewindows.ca</text>`;
       return o + '</svg>';
     }
@@ -310,15 +333,18 @@ const colors = ['#f4f5f3', '#e9dfc8', '#c9b79a', '#4a3b32', '#26282b'];
     function win3d(el) {
       const d = readWin(el);
       const mm = unit() === 'cm' ? 10 : 25.4;
-      const W = (d.w || 36) * mm, H = (d.h || 36) * mm;
+      // the 3D view takes the size over the frames and puts the brickmould round it
+      const b = bm() * mm, inner = (v) => Math.max(v - 2 * b, v * 0.5);
+      const W = inner((d.w || 36) * mm), H = inner((d.h || 36) * mm);
       // Each unit is its own frame, with a 1/16" taped joint between neighbours: the frames share
       // the overall width less the joints, in proportion to the unit widths.
-      const JOINT = 1.6, n = d.types.length, sum = d.widths.reduce((a, b) => a + b, 0);
+      const JOINT = 1.6, n = d.types.length;
+      const frames = d.widths.map((v, i) => Math.max(v * mm - (i === 0 ? b : 0) - (i === n - 1 ? b : 0), v * mm * 0.3)), sum = frames.reduce((a, v) => a + v, 0);
       const usable = W - JOINT * (n - 1);
       let x = 0;
       const joints = [];
       const units = d.types.map((t, i) => {
-        const u = { x, w: usable * d.widths[i] / sum, kind: t === 'casementL' || t === 'casementR' || t === 'awning' ? 'sash' : t === 'fixed' ? 'fixed' : 'picture' };
+        const u = { x, w: usable * frames[i] / sum, kind: t === 'casementL' || t === 'casementR' || t === 'awning' ? 'sash' : t === 'fixed' ? 'fixed' : 'picture' };
         x += u.w;
         if (i < n - 1) { joints.push(x + JOINT / 2); x += JOINT; }
         return u;
