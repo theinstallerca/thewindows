@@ -301,7 +301,6 @@ h2.left { text-align: left; }
 .sec-row[hidden] { display: none; }
 .sec-types.one .sec-row { grid-template-columns: 1fr; }
 .sec-types.one .sec-w, .sec-types.one .sec-hint { display: none; }
-.size-hint { font-size: 0.8rem; color: var(--muted); margin: 0.6rem 0 0; }
 .sec-hint, .sec-warn { font-size: 0.8rem; color: var(--muted); margin: 0; }
 .sec-warn { color: #f0a49c; }
 .sec-warn[hidden] { display: none; }
