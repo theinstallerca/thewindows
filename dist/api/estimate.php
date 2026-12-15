@@ -1,6 +1,7 @@
 <?php
 // Online estimate request handler for thewindows.ca
-// Receives window parameters + PNG previews, emails the shop (with attachments) and a copy to the customer.
+// Receives window parameters + PNG previews, emails the shop (with attachments) and a copy to the customer,
+// and puts the request in the Fabrication app (thewindows.ca/fab, Measurements page).
 
 declare(strict_types=1);
 
@@ -98,7 +99,22 @@ function sendMail(string $to, string $subject, string $html, array $attachments,
 }
 
 $sentShop = sendMail($TO, "[$lang] Online estimate request — $name", $shopHtml, $attachments, $FROM, "$name <$email>");
-if (!$sentShop) fail(500, 'Mail could not be sent');
+
+// ---- Fabrication app ---------------------------------------------------
+// The app lives on the same host, so its own code saves the request; no key, no web call. Trouble there never
+// stops the request: the email above has already gone. The customer sees an error only if both failed.
+$inFab = false;
+try {
+    $fab = dirname(__DIR__) . '/fab/server/lib/website.php';
+    if (is_file($fab)) {
+        require_once $fab;
+        $inFab = website_request(['name' => $name, 'email' => $email, 'unit' => $unit, 'lang' => $lang, 'notes' => $notes, 'windows' => $wins]) > 0;
+    }
+} catch (Throwable $e) {
+    error_log('estimate to fab: ' . $e->getMessage());
+}
+
+if (!$sentShop && !$inFab) fail(500, 'Mail could not be sent');
 sendMail($email, $lang === 'UA' ? 'Ваш запит на розрахунок — thewindows' : 'Your estimate request — thewindows', $custHtml, $attachments, $FROM, $TO);
 
 echo json_encode(['ok' => true]);
