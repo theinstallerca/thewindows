@@ -36,6 +36,15 @@ const ukUrl = link('uk', path);
 const site = 'https://thewindows.ca';
 const canonical = site + link(lang, path);
 const shareImage = site + (Astro.props.image ?? '/images/share.jpg');
+// Site name shown by Google above the result title (read from the home page only).
+const siteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': site + '/#website',
+  name: 'Thewindows',
+  alternateName: ['thewindows', 'thewindows.ca'],
+  url: site + '/',
+};
 const schema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
@@ -84,6 +93,7 @@ const breadcrumbs = crumbs && {
     <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {path === '/' && <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />}
     {breadcrumbs && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)} />}
     <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
     <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
