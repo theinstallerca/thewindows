@@ -1,13 +1,12 @@
 ---
-// A window drawn the way the quote draws it (Fabrication app, engine/drawing.js), without sizes or labels:
-// the 2" brickmould round the frame with mitred corners, the profiles at their real width seen from outside
-// (picture: frame face; casement / awning / fixed: frame lip + sash face, sash line), mitres at the glass corners,
-// and the opening lines (the V points to the hinge). Sizes in inches; lines keep their width at any size.
+// A window drawn the way the quote draws it (Fabrication app, engine/drawing.js), without sizes, labels or brickmould:
+// the frame, the profiles at their real width seen from outside (picture: frame face; casement / awning / fixed:
+// frame lip + sash face, sash line), mitres at the glass corners, and the opening lines (the V points to the hinge).
+// Sizes in inches; lines keep their width at any size.
 interface Props { kind: 'casement' | 'awning' | 'picture' | 'fixed'; }
 const { kind } = Astro.props;
 
 const W = 28, H = 32;            // frame
-const BM = 1.6339;               // brickmould past the frame on each side (same as the estimate form)
 const SASH = 0.7555;             // frame lip, where the sash starts (casement / awning / fixed)
 const INS = kind === 'picture' ? 1.6378 : 3.0586; // glass inset: picture frame face, or frame lip + sash face
 const r = (v: number) => +v.toFixed(3);
@@ -17,9 +16,7 @@ const gx1 = INS, gx2 = W - INS, gy1 = INS, gy2 = H - INS;
 const open = kind === 'casement' ? `${r(gx2)},${r(gy1)} ${r(gx1)},${r(H / 2)} ${r(gx2)},${r(gy2)}`
   : kind === 'awning' ? `${r(gx1)},${r(gy2)} ${r(W / 2)},${r(gy1)} ${r(gx2)},${r(gy2)}` : '';
 ---
-<svg class="win-icon" viewBox={`${r(-BM - 0.4)} ${r(-BM - 0.4)} ${r(W + 2 * BM + 0.8)} ${r(H + 2 * BM + 0.8)}`} aria-hidden="true">
-  <rect class="bm" x={r(-BM)} y={r(-BM)} width={r(W + 2 * BM)} height={r(H + 2 * BM)} />
-  {corners.map(([x, y, dx, dy]) => <line class="thin" x1={r(x + dx * BM)} y1={r(y + dy * BM)} x2={x} y2={y} />)}
+<svg class="win-icon" viewBox={`-0.4 -0.4 ${W + 0.8} ${H + 0.8}`} aria-hidden="true">
   <rect class="frame" x="0" y="0" width={W} height={H} />
   {kind !== 'picture' && <polygon class="sash" points={box(SASH)} />}
   <polygon class="glass" points={box(INS)} />
@@ -30,7 +27,6 @@ const open = kind === 'casement' ? `${r(gx2)},${r(gy1)} ${r(gx1)},${r(H / 2)} ${
 <style>
   .win-icon { display: block; overflow: visible; }
   .win-icon * { vector-effect: non-scaling-stroke; stroke: #c9cdd2; stroke-linejoin: miter; }
-  .bm { fill: rgba(255,255,255,.05); stroke-width: 1.3; }
   .frame { fill: rgba(255,255,255,.13); stroke-width: 1.4; }
   .sash { fill: none; stroke-width: 0.8; }
   .glass { fill: rgba(140,175,215,.16); stroke-width: 1; }
