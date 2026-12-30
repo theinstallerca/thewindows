@@ -1,11 +1,11 @@
 {
  "https://thewindows.ca/": {
-  "fp": "88fa21eaf01d81c33f07021053d9e9bdf5f539dc",
-  "date": "2026-12-19"
+  "fp": "7457b1d8c68d1830353218c007e5dc2cfbcd4381",
+  "date": "2026-12-30"
  },
  "https://thewindows.ca/ua/": {
-  "fp": "570486fa3acad94413a5a83c043a5619cf7267c2",
-  "date": "2026-12-19"
+  "fp": "1e1799ac66cece3e14a0d3fd99a602cb711ab3c9",
+  "date": "2026-12-30"
  },
  "https://thewindows.ca/windows": {
   "fp": "bec831b8b245ed6301e9927e56b6436c8d0eea49",
@@ -96,11 +96,11 @@
   "date": "2026-12-12"
  },
  "https://thewindows.ca/service": {
-  "fp": "c841e7b362af3b111f6c4f0084bc6ca01667c032",
-  "date": "2026-12-12"
+  "fp": "4651e520fe4bb619a8012018180755fe5c6df3cd",
+  "date": "2026-12-30"
  },
  "https://thewindows.ca/ua/service": {
-  "fp": "696566f1421b10e4b5e2c2319bd3282ee0789e44",
-  "date": "2026-12-12"
+  "fp": "5ce6d3bd83cbcda73ac506d7ce2d2eb978e14caf",
+  "date": "2026-12-30"
  }
 }
