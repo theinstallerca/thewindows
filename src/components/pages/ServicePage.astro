@@ -1,11 +1,13 @@
 ---
-// Window service: hardware, weatherstrip, frame repair, caulking, interior trim, glass film. /service and /ua/service
+// Window service: hardware, screens, weatherstrip, frame repair, caulking, interior trim, glass film. /service and /ua/service
 import Base from '../../layouts/Base.astro';
 import { t, link, type Lang } from '../../i18n';
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang);
 const g = s.servicePage;
 // a picture per service card (AI-generated illustrations, 4:3), public/images/service/<id>.webp and <id>-card.webp
+// a service's name by its id, for the section kickers
+const name = (id: string) => g.services.find(([x]) => x === id)![1];
 const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'seal' : id === 'frame' || id === 'trim' ? 'repair' : id);
 ---
 <Base title={g.title} description={s.desc.service} lang={lang} path="/service" image="/images/service/share.jpg" crumbs={[[s.nav.service, '/service']]}>
@@ -39,7 +41,7 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
     </section>
 
     <section class="panel gl-block" id="hardware">
-      <span class="kicker">{g.services[0][1]}</span>
+      <span class="kicker">{name('hardware')}</span>
       <div class="gl-intro">
         <div>
           <h2>{g.hardwareH}</h2>
@@ -55,15 +57,34 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
       <p class="form-note">{g.hardwareNote}</p>
     </section>
 
+    <section class="panel gl-block" id="screen">
+      <span class="kicker">{name('screen')}</span>
+      <div class="gl-intro">
+        <div>
+          <h2>{g.screenH}</h2>
+          <p class="gl-lead">{g.screenP}</p>
+          <h3>{g.screenForH}</h3>
+          <ul class="checklist">{g.screenFor.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <img src="/images/service/screen.webp" alt={g.screenAlt} width="1200" height="900" loading="lazy" decoding="async" class="gl-big" />
+      </div>
+      <div class="sv-hw sv-2">
+        {g.screenWork.map(([h, p]) => (
+          <div><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
+      <p class="form-note">{g.screenNote}</p>
+    </section>
+
     <section class="gl-two" id="seal">
       <div class="panel gl-block" id="weatherstrip">
-        <span class="kicker">{g.services[1][1]}</span>
+        <span class="kicker">{name('weatherstrip')}</span>
         <h2>{g.weatherH}</h2>
         <p>{g.weatherP}</p>
         <ul class="checklist">{g.weatherSigns.map((x) => <li>{x}</li>)}</ul>
       </div>
       <div class="panel gl-block" id="caulking">
-        <span class="kicker">{g.services[3][1]}</span>
+        <span class="kicker">{name('caulking')}</span>
         <h2>{g.caulkH}</h2>
         <p>{g.caulkP}</p>
         <ul class="checklist">{g.caulkSigns.map((x) => <li>{x}</li>)}</ul>
@@ -72,13 +93,13 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
 
     <section class="gl-two" id="repair">
       <div class="panel gl-block" id="frame">
-        <span class="kicker">{g.services[2][1]}</span>
+        <span class="kicker">{name('frame')}</span>
         <h2>{g.frameH}</h2>
         {g.frameP.map((x) => <p>{x}</p>)}
         <a href={link(lang, '/windows')} class="more">{s.glassPage.seeWindows} →</a>
       </div>
       <div class="panel gl-block" id="trim">
-        <span class="kicker">{g.services[4][1]}</span>
+        <span class="kicker">{name('trim')}</span>
         <h2>{g.trimH}</h2>
         <p>{g.trimP}</p>
         <ul class="checklist">{g.trim.map((x) => <li>{x}</li>)}</ul>
@@ -86,7 +107,7 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
     </section>
 
     <section class="panel gl-block" id="film">
-      <span class="kicker">{g.services[5][1]}</span>
+      <span class="kicker">{name('film')}</span>
       <div class="gl-intro">
         <div>
           <h2>{g.filmH}</h2>
