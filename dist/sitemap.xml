@@ -74,27 +74,123 @@
   </url>
   <url>
     <loc>https://thewindows.ca/glass</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/glass"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/glass"/>
   </url>
   <url>
     <loc>https://thewindows.ca/ua/glass</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/glass"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/glass"/>
   </url>
   <url>
+    <loc>https://thewindows.ca/sealed-unit-replacement</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/sealed-unit-replacement"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/sealed-unit-replacement"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/sealed-unit-replacement</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/sealed-unit-replacement"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/sealed-unit-replacement"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/wooden-window-glass</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/wooden-window-glass"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/wooden-window-glass"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/wooden-window-glass</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/wooden-window-glass"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/wooden-window-glass"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/custom-mirrors</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/custom-mirrors"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/custom-mirrors"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/custom-mirrors</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/custom-mirrors"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/custom-mirrors"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/tempered-glass</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/tempered-glass"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/tempered-glass"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/tempered-glass</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/tempered-glass"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/tempered-glass"/>
+  </url>
+  <url>
     <loc>https://thewindows.ca/service</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/service"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/service"/>
   </url>
   <url>
     <loc>https://thewindows.ca/ua/service</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/service"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/service"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/window-hardware-repair</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/window-hardware-repair"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/window-hardware-repair"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/window-hardware-repair</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/window-hardware-repair"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/window-hardware-repair"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/window-screen-repair</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/window-screen-repair"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/window-screen-repair"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/window-screen-repair</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/window-screen-repair"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/window-screen-repair"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/weatherstrip-caulking</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/weatherstrip-caulking"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/weatherstrip-caulking"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/weatherstrip-caulking</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/weatherstrip-caulking"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/weatherstrip-caulking"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/window-film</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/window-film"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/window-film"/>
+  </url>
+  <url>
+    <loc>https://thewindows.ca/ua/window-film</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thewindows.ca/window-film"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://thewindows.ca/ua/window-film"/>
   </url>
   <url>
     <loc>https://thewindows.ca/projects</loc>

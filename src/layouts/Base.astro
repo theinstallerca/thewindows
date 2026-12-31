@@ -3,6 +3,7 @@ import '../styles/global.css';
 import logo from '../assets/logo-light.svg';
 import { t, link, phone, type Lang } from '../i18n';
 import Email from '../components/Email.astro';
+import { details, detailMeta, detailIds } from '../data/serviceDetails';
 
 interface Props {
   title: string;
@@ -31,6 +32,8 @@ const nav = [
 const footNav = [...nav, { href: link(lang, '/estimate'), label: s.nav.estimate }];
 const norm = (u: string) => u.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const current = norm(Astro.url.pathname);
+// on a sub-page (a window type, a single service) the menu item of the page it belongs to is marked too
+const section = crumbs && crumbs.length > 1 ? norm(link(lang, crumbs[0][1])) : '';
 const enUrl = link('en', path);
 const ukUrl = link('uk', path);
 const site = 'https://thewindows.ca';
@@ -61,7 +64,7 @@ const schema: Record<string, unknown> = {
   knowsLanguage: ['en', 'uk'],
   makesOffer: (['casement', 'awning', 'picture', 'fixed'] as const).map((k) => ({ '@type': 'Offer', // 'Service', not 'Product': Google treats a Product as for sale and then demands a price, reviews or a rating
   itemOffered: { '@type': 'Service', serviceType: (s.types as any)[k][0], name: (s.types as any)[k][0], description: (s.types as any)[k][1], areaServed: 'Winnipeg, Manitoba' } }))
-    .concat(([[s.glassPage.h1, s.desc.glass, '/glass'], [s.servicePage.h1, s.desc.service, '/service']] as const).map(([name, description, p]) => ({ '@type': 'Offer',
+    .concat(([[s.glassPage.h1, s.desc.glass, '/glass'], [s.servicePage.h1, s.desc.service, '/service'], ...detailIds.map((id) => [details(lang).pages[id].h1, details(lang).pages[id].desc, detailMeta[id].slug])] as const).map(([name, description, p]) => ({ '@type': 'Offer',
   itemOffered: { '@type': 'Service', serviceType: name, name, description, areaServed: 'Winnipeg, Manitoba', url: site + link(lang, p) } } as any))),
 };
 const breadcrumbs = crumbs && {
@@ -127,7 +130,7 @@ const breadcrumbs = crumbs && {
         </button>
         <nav id="nav" class="nav">
           {nav.map((n) => (
-            <a href={n.href} draggable="false" aria-current={current === norm(n.href) ? "page" : undefined}>{n.label}</a>
+            <a href={n.href} draggable="false" aria-current={current === norm(n.href) ? "page" : section === norm(n.href) ? "true" : undefined}>{n.label}</a>
           ))}
           <a href={link(lang, '/contact')} class="nav-cta">{s.nav.quote}</a>
           <span class="langs langs-mobile">
