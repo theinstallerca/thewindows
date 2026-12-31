@@ -1,0 +1,110 @@
+---
+// One service on its own page (window hardware, screens, sealed units, mirrors...), text in src/data/serviceDetails.ts.
+// Same look as the /service and /glass sections it was split from.
+import Base from '../../layouts/Base.astro';
+import { t, link, type Lang } from '../../i18n';
+import { details, detailMeta, detailIds, type DetailId } from '../../data/serviceDetails';
+const { lang, id } = Astro.props as { lang: Lang; id: DetailId };
+const s = t(lang);
+const d = details(lang);
+const p = d.pages[id];
+const m = detailMeta[id];
+const parent = m.parent === '/glass' ? s.glassPage : s.servicePage;
+const parentName = m.parent === '/glass' ? s.nav.glass : s.nav.service;
+const related = detailIds.filter((x) => x !== id && detailMeta[x].parent === m.parent);
+---
+<Base title={p.title} description={p.desc} lang={lang} path={m.slug} image={m.share} crumbs={[[parentName, m.parent], [p.name, m.slug]]}>
+  <section class="section gl-hero">
+    <div class="container">
+      <span class="mono">{parent.kicker}</span>
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+      <div class="hero-actions">
+        <a href={link(lang, '/contact')} class="btn btn-solid">{parent.ctaBtn}</a>
+        <a href={link(lang, m.parent)} class="btn">{d.shared.all[m.parent]}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="panel gl-block" style="margin-top:0">
+      {m.img ? (
+        <div class="gl-intro">
+          <div>{p.intro.map((x, i) => <p class={i === 0 ? 'gl-lead' : undefined}>{x}</p>)}</div>
+          <img src={m.img} alt={p.alt} width={m.w} height={m.h} fetchpriority="high" decoding="async" class="gl-big" />
+        </div>
+      ) : (
+        <div class="sd-intro">{p.intro.map((x, i) => <p class={i === 0 ? 'gl-lead' : undefined}>{x}</p>)}</div>
+      )}
+      {p.grid && (
+        <div class={`sv-hw${p.grid.length === 3 ? ' sv-3' : p.grid.length === 2 ? ' sv-2' : ''}`}>
+          {p.grid.map((x) => (
+            <div>
+              {x.img && <img src={x.img} alt={x.alt} width="760" height="570" loading="lazy" decoding="async" class="gl-big sd-grid-img" />}
+              <h3>{x.h}</h3>
+              {x.list && <ul class="checklist">{x.list.map((y) => <li>{y}</li>)}</ul>}
+              {x.p && <p>{x.p}</p>}
+            </div>
+          ))}
+        </div>
+      )}
+      {p.cols && (
+        <div class="gl-cols">
+          {p.cols.map((b) => (
+            <div>
+              <h3>{b.h}</h3>
+              {b.list && <ul class="checklist">{b.list.map((y) => <li>{y}</li>)}</ul>}
+              {b.p?.map((y) => <p>{y}</p>)}
+              {b.links?.map(([label, href]) => <p><a href={link(lang, href)} class="more">{label} →</a></p>)}
+            </div>
+          ))}
+        </div>
+      )}
+      {p.note && <p class="form-note">{p.note}</p>}
+      {p.commercial && (
+        <div class="gl-commercial sd-commercial">
+          <a href="https://theinstaller.ca" rel="noopener" class="ti-about" aria-label="Theinstaller"><img src="/images/theinstaller-logo-80.webp" alt="theinstaller" width="408" height="80" loading="lazy" /></a>
+          <p>{s.glassPage.commercial}</p>
+        </div>
+      )}
+    </section>
+
+    <section>
+      <div class="head-row"><h2>{d.shared.stepsH}</h2></div>
+      <ol class="sd-steps">
+        {d.shared.steps.map(([h, x], i) => (
+          <li class="panel"><span class="mono">{String(i + 1).padStart(2, '0')}</span><h3>{h}</h3><p>{x}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    {p.faq && (
+      <section class="gl-faq">
+        <div class="head-row"><h2>{d.shared.faqH}</h2></div>
+        {p.faq.map(([q, a]) => (
+          <details class="panel"><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </section>
+    )}
+
+    <section>
+      <div class="head-row"><h2>{d.shared.relatedH}</h2><a href={link(lang, m.parent)} class="more">{d.shared.all[m.parent]} →</a></div>
+      <div class="cards gl-cards sd-related">
+        {related.map((x) => (
+          <a class="card gl-card" href={link(lang, detailMeta[x].slug)}>
+            <div class="gl-photo"><img src={detailMeta[x].card} alt="" width="760" height="570" loading="lazy" decoding="async" /></div>
+            <div class="gl-card-body"><h3>{d.pages[x].name}</h3><span class="more">{parent.details} →</span></div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section class="section section-dark cta-band" style="margin-top:3.5rem">
+    <div class="container">
+      <h2>{parent.ctaH}</h2>
+      <p>{parent.ctaP}</p>
+      <a href={link(lang, '/contact')} class="btn">{parent.ctaBtn}</a>
+    </div>
+  </section>
+</Base>

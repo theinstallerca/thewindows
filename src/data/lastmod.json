@@ -80,12 +80,12 @@
   "date": "2026-12-12"
  },
  "https://thewindows.ca/glass": {
-  "fp": "1c66fbe89fa6c17b18108c3497d7f481e654c6c5",
-  "date": "2026-12-12"
+  "fp": "37d2138485d6a9a49431e2e9651da00b8547abe4",
+  "date": "2026-12-31"
  },
  "https://thewindows.ca/ua/glass": {
-  "fp": "c14a895f19f5dda6aa211bf6454555ed7000e447",
-  "date": "2026-12-12"
+  "fp": "36dfbc51db6442415fc4790ece64880883443ce2",
+  "date": "2026-12-31"
  },
  "https://thewindows.ca/projects": {
   "fp": "24085d485af407c67cd8c872c05536cef752d721",
@@ -96,11 +96,75 @@
   "date": "2026-12-12"
  },
  "https://thewindows.ca/service": {
-  "fp": "4651e520fe4bb619a8012018180755fe5c6df3cd",
-  "date": "2026-12-30"
+  "fp": "a6fe663107c93fd112a1c58f2d35a1cdd74b5eab",
+  "date": "2026-12-31"
  },
  "https://thewindows.ca/ua/service": {
-  "fp": "5ce6d3bd83cbcda73ac506d7ce2d2eb978e14caf",
-  "date": "2026-12-30"
+  "fp": "e981d9dee65f32140befa3fc367f6ca1f934855d",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/sealed-unit-replacement": {
+  "fp": "2d855a1da18705b867d861b97bd12feb9b917a66",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/ua/sealed-unit-replacement": {
+  "fp": "ff63159e444e248ddca0829762c017c8c8b4a25d",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/wooden-window-glass": {
+  "fp": "78beb83931f3250a03e9b86aa78791c1d093cae4",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/ua/wooden-window-glass": {
+  "fp": "27e5bb1ad9d75728ad2e41b76869dc635cad6063",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/custom-mirrors": {
+  "fp": "fd60556b0137472ad9480a879b7cc9b1141ef751",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/ua/custom-mirrors": {
+  "fp": "a5d58ce19dfdfb68f0b1a6e4c42f2ad627b252e2",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/tempered-glass": {
+  "fp": "b524bfa923f52b7a12911c7a5c416e8122484fdd",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/ua/tempered-glass": {
+  "fp": "43a667422df05e1984f5bfd4b1e33a0d017c4b4d",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/window-hardware-repair": {
+  "fp": "8251d791ea875780b43a98c2a8d75de3e776aeb7",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/ua/window-hardware-repair": {
+  "fp": "09eb3e87ac199e5dfbb569dbbcb87904ea66add6",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/window-screen-repair": {
+  "fp": "1e7131ba756afeea18efd3417e7fbd9c7bffa8fc",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/ua/window-screen-repair": {
+  "fp": "7d40ecb8a66e7a67ba19e73d1ac0e0d6886a5190",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/weatherstrip-caulking": {
+  "fp": "d2894953817a4a4232ff327258d466584a9957cc",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/ua/weatherstrip-caulking": {
+  "fp": "f22bf29abc0244ec99c36d78767f38d80ae4543e",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/window-film": {
+  "fp": "2a2bbba157d025a64761672e3f4cdb82d18e1fad",
+  "date": "2026-12-31"
+ },
+ "https://thewindows.ca/ua/window-film": {
+  "fp": "a9cf97e40035aad93203e3d9253f5e126d66ce17",
+  "date": "2026-12-31"
  }
 }

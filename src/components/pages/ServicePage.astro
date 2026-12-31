@@ -1,14 +1,16 @@
 ---
-// Window service: hardware, screens, weatherstrip, frame repair, caulking, interior trim, glass film. /service and /ua/service
+// Window service overview: cards for each service (most have their own page), frame and trim repair, FAQ. /service and /ua/service
 import Base from '../../layouts/Base.astro';
 import { t, link, type Lang } from '../../i18n';
+import { detailMeta, cardTarget } from '../../data/serviceDetails';
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang);
 const g = s.servicePage;
 // a picture per service card (AI-generated illustrations, 4:3), public/images/service/<id>.webp and <id>-card.webp
 // a service's name by its id, for the section kickers
 const name = (id: string) => g.services.find(([x]) => x === id)![1];
-const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'seal' : id === 'frame' || id === 'trim' ? 'repair' : id);
+// a card opens its own page (src/data/serviceDetails.ts); frame and trim repair stay as a section here
+const target = (id: string) => (cardTarget[id] ? link(lang, detailMeta[cardTarget[id]].slug) : '#repair');
 ---
 <Base title={g.title} description={s.desc.service} lang={lang} path="/service" image="/images/service/share.jpg" crumbs={[[s.nav.service, '/service']]}>
   <section class="section gl-hero">
@@ -28,7 +30,7 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
       <div class="head-row" style="margin-top:0"><h2>{g.servicesH}</h2></div>
       <div class="cards gl-cards">
         {g.services.map(([id, h, p, alt]) => (
-          <a class="card gl-card" href={`#${target(id)}`}>
+          <a class="card gl-card" href={target(id)}>
             <div class="gl-photo"><img src={`/images/service/${id}-card.webp`} alt={alt} width="760" height="570" loading="lazy" decoding="async" /></div>
             <div class="gl-card-body">
               <h3>{h}</h3>
@@ -37,57 +39,6 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
             </div>
           </a>
         ))}
-      </div>
-    </section>
-
-    <section class="panel gl-block" id="hardware">
-      <span class="kicker">{name('hardware')}</span>
-      <div class="gl-intro">
-        <div>
-          <h2>{g.hardwareH}</h2>
-          <p class="gl-lead">{g.hardwareP}</p>
-        </div>
-        <img src="/images/service/hardware.webp" alt={g.hardwareAlt} width="1200" height="900" loading="lazy" decoding="async" class="gl-big" />
-      </div>
-      <div class="sv-hw">
-        {g.hwTypes.map(([name, parts]) => (
-          <div><h3>{name}</h3><ul class="checklist">{parts.map((x) => <li>{x}</li>)}</ul></div>
-        ))}
-      </div>
-      <p class="form-note">{g.hardwareNote}</p>
-    </section>
-
-    <section class="panel gl-block" id="screen">
-      <span class="kicker">{name('screen')}</span>
-      <div class="gl-intro">
-        <div>
-          <h2>{g.screenH}</h2>
-          <p class="gl-lead">{g.screenP}</p>
-          <h3>{g.screenForH}</h3>
-          <ul class="checklist">{g.screenFor.map((x) => <li>{x}</li>)}</ul>
-        </div>
-        <img src="/images/service/screen.webp" alt={g.screenAlt} width="1200" height="900" loading="lazy" decoding="async" class="gl-big" />
-      </div>
-      <div class="sv-hw sv-2">
-        {g.screenWork.map(([h, p]) => (
-          <div><h3>{h}</h3><p>{p}</p></div>
-        ))}
-      </div>
-      <p class="form-note">{g.screenNote}</p>
-    </section>
-
-    <section class="gl-two" id="seal">
-      <div class="panel gl-block" id="weatherstrip">
-        <span class="kicker">{name('weatherstrip')}</span>
-        <h2>{g.weatherH}</h2>
-        <p>{g.weatherP}</p>
-        <ul class="checklist">{g.weatherSigns.map((x) => <li>{x}</li>)}</ul>
-      </div>
-      <div class="panel gl-block" id="caulking">
-        <span class="kicker">{name('caulking')}</span>
-        <h2>{g.caulkH}</h2>
-        <p>{g.caulkP}</p>
-        <ul class="checklist">{g.caulkSigns.map((x) => <li>{x}</li>)}</ul>
       </div>
     </section>
 
@@ -104,23 +55,6 @@ const target = (id: string) => (id === 'weatherstrip' || id === 'caulking' ? 'se
         <p>{g.trimP}</p>
         <ul class="checklist">{g.trim.map((x) => <li>{x}</li>)}</ul>
       </div>
-    </section>
-
-    <section class="panel gl-block" id="film">
-      <span class="kicker">{name('film')}</span>
-      <div class="gl-intro">
-        <div>
-          <h2>{g.filmH}</h2>
-          <p class="gl-lead">{g.filmP}</p>
-        </div>
-        <img src="/images/service/film.webp" alt={g.filmAlt} width="1200" height="900" loading="lazy" decoding="async" class="gl-big" />
-      </div>
-      <div class="sv-hw sv-3">
-        {g.films.map(([h, p]) => (
-          <div><h3>{h}</h3><p>{p}</p></div>
-        ))}
-      </div>
-      <p class="form-note">{g.filmNote} <a href={link(lang, '/glass')} class="more">{g.seeGlass} →</a></p>
     </section>
 
     <section class="gl-faq">
